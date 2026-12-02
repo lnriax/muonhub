@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MượnHub – Thư viện đồ dùng chung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E63946;--red-d:#C92B38;--yel:#FFC93C;--blue:#2B8FD6;--bg:#FFFFFF;--soft:#FFF5F5;--ink:#2A2230;--mut:#6C6573;--line:#EBE4E6;--card:#FFFFFF;--green:#1F9D55;--greenbg:#E4F6EC;--yelbg:#FFF3CC;--yelink:#8A6100;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E1A22;--soft:#272029;--ink:#F5EFF2;--mut:#B3A9B5;--line:#3A323D;--card:#2A2330;--greenbg:#16372A;--yelbg:#41340F;--yelink:#FFD76A;--green:#52D08A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1E1A22;--soft:#272029;--ink:#F5EFF2;--mut:#B3A9B5;--line:#3A323D;--card:#2A2330;--greenbg:#16372A;--yelbg:#41340F;--yelink:#FFD76A;--green:#52D08A;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none}
+.brand b{color:var(--red)}.brand i{color:var(--blue);font-style:normal}
+.nav nav{margin-left:auto;display:flex;gap:22px}.nav nav a{text-decoration:none;font-weight:500;font-size:15px;color:var(--mut)}.nav nav a:hover{color:var(--red)}
+.btn{background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:700;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--red-d)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}.btn.alt:hover{border-color:var(--blue);background:transparent}
+.hero{background:var(--red);color:#fff;padding:64px 0 72px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;margin:0 0 18px;font-weight:800;letter-spacing:-.02em}
+.hero p{font-size:18px;max-width:520px;margin:0 0 26px;opacity:.95}
+.hero .btn{background:var(--yel);color:#3a2a00}.hero .btn:hover{background:#ffd966}.hero .btn.alt{background:transparent;color:#fff;border-color:#ffffff88}
+.compare{background:#fff;color:#2A2230;border-radius:24px;padding:24px;box-shadow:0 18px 40px #0003}
+.compare h3{margin:0 0 14px;font-size:16px}
+.bar{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.bar span{display:block;height:30px;border-radius:8px;padding:3px 10px;font-weight:700;color:#fff;font-size:13px;line-height:24px;white-space:nowrap}
+.compare small{color:#6C6573;display:block;margin-top:10px}
+section{padding:64px 0}.soft{background:var(--soft)}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.lead{color:var(--mut);max-width:640px;margin:0 0 32px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.box h3{margin:8px 0 6px;font-size:18px}.box p{margin:0;color:var(--mut);font-size:15px}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.steps .box{position:relative}.steps .box::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:20px;background:var(--blue);color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.tools input,.tools select{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font:inherit}
+.tools input{flex:1;min-width:200px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 16px;font-weight:500;font-size:14px}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mut);margin-bottom:20px}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:130px;display:grid;place-items:center;font-size:62px;position:relative}
+.thumb svg{width:100%;height:100%;display:block}
+.cond{position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px 3px 8px;display:flex;align-items:center;gap:6px}
+.cond::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.cond.new{background:var(--greenbg);color:var(--green)}.cond.good{background:var(--yelbg);color:var(--yelink)}
+.cond.good::before{background:var(--yel)}
+.cb{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h3{margin:0;font-size:16px;line-height:1.3}
+.cat{font-size:13px;color:var(--mut)}
+.price{display:flex;align-items:baseline;gap:6px;margin-top:4px}.price b{font-size:22px;color:var(--red)}.price span{font-size:13px;color:var(--mut)}
+.meta{font-size:13px;color:var(--mut);display:grid;gap:2px}.meta s{color:var(--mut)}
+.save{font-size:12px;color:var(--blue);font-weight:700}
+.cb .btn{margin-top:auto;text-align:center;width:100%}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--soft);font-size:14px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.qa{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.qa ul{margin:8px 0 0;padding-left:18px;color:var(--mut);font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}summary{font-weight:700;cursor:pointer}details p{color:var(--mut);margin:8px 0 0}
+footer{background:#2A2230;color:#d8d0dc;padding:40px 0;font-size:14px}footer b{color:#fff}
+dialog{border:0;border-radius:22px;padding:0;width:min(760px,calc(100vw - 20px));max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#2a223099}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.mh h3{margin:0;font-size:18px}.x{border:0;background:var(--soft);color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:18px}
+.mb{padding:20px 22px;display:grid;gap:18px}
+.item{display:flex;gap:14px;align-items:center}.item .thumb{width:76px;height:76px;font-size:38px;border-radius:16px;flex:none}
+.fld label.t{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
+.stepper{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:12px}
+.stepper button{border:0;background:none;color:var(--ink);width:42px;height:42px;font-size:20px}.stepper output{min-width:70px;text-align:center;font-weight:700}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt label{border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;display:block}
+.opt label:has(input:checked){border-color:var(--blue);background:var(--soft)}
+.opt input{accent-color:var(--blue);margin-right:6px}.opt small{display:block;color:var(--mut)}
+.fld input[type=date],.fld select,.fld input[type=text],.fld input[type=tel]{width:100%;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sum{background:var(--soft);border-radius:16px;padding:16px 18px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:15px}.row.tot{border-top:2px dashed var(--line);margin-top:8px;padding-top:12px;font-weight:800;font-size:18px}
+.row em{font-style:normal;color:var(--mut);font-size:13px;display:block}
+.note{font-size:13px;color:var(--mut)}
+.tc{border:1px solid var(--line);border-radius:14px;padding:6px 16px}.tc details{border:0;padding:8px 0;margin:0;border-bottom:1px solid var(--line);border-radius:0}.tc details:last-child{border:0}
+.tc ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--mut)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px}.agree input{margin-top:5px;accent-color:var(--red);width:18px;height:18px;flex:none}
+.ok{text-align:center;padding:30px 22px}.ok .big{font-size:54px}.code{display:inline-block;background:var(--yelbg);color:var(--yelink);font-weight:800;border-radius:10px;padding:6px 16px;letter-spacing:.06em}
+@media (max-width:820px){.hero .wrap,.grid3,.qa{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.nav nav{display:none}.nav .btn{margin-left:auto}.two,.opt{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#top" aria-label="MượnHub"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#E63946"/><path d="M12 15a9 9 0 0 1 15-2" fill="none" stroke="#FFC93C" stroke-width="2.6" stroke-linecap="round"/><path d="M28 25a9 9 0 0 1-15 2" fill="none" stroke="#FFC93C" stroke-width="2.6" stroke-linecap="round"/><rect x="14" y="17" width="12" height="9" rx="2" fill="#fff"/></svg><span><b>Mượn</b><i>Hub</i></span></a>
+<nav><a href="#cach-hoat-dong">Cách hoạt động</a><a href="#san-pham">Thuê đồ</a><a href="#chinh-sach">Cọc &amp; chính sách</a><a href="#chat-luong">Cam kết chất lượng</a><a href="#hoi-dap">Hỏi đáp</a></nav>
+<a class="btn" href="#san-pham">Thuê ngay</a></div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div><h1>CẦN LÀ MƯỢN</h1>
+<p>Máy hút bụi, nồi chiên không dầu, máy chiếu, đồ cắm trại… Dùng vài ngày, trả lại, không phải cất trong nhà. Mỗi món đều được vệ sinh và kiểm tra trước khi đến tay bạn.</p>
+<a class="btn" href="#san-pham">Xem đồ cho thuê</a> <a class="btn alt" href="#cach-hoat-dong">Cách hoạt động</a></div>
+<div class="compare" aria-label="So sánh mua và thuê"><h3>Cần máy chiếu cho 1 buổi xem phim?</h3>
+<div class="bar"><div>Mua mới</div><span style="background:#2A2230;width:100%">4.500.000đ</span></div>
+<div class="bar"><div>Mượn 2 ngày</div><span style="background:var(--blue);width:9%;min-width:84px">≈ 200.000đ</span></div>
+<small>Ví dụ minh hoạ với giá thuê 100.000đ/ngày. Hết nhu cầu, bạn chỉ cần trả lại.</small></div>
+</div></div>
+
+<section id="cach-hoat-dong"><div class="wrap">
+<h2>Thuê đồ trong 4 bước</h2><p class="lead">Không cần tải app. Chọn đồ, chọn ngày, đặt cọc và nhận hàng ngay trong khu phố của bạn.</p>
+<div class="steps">
+<div class="box"><div class="ic" style="background:var(--yelbg)">🔎</div><h3>Chọn đồ</h3><p>Xem giá thuê theo ngày, giá gốc và độ mới của từng món.</p></div>
+<div class="box"><div class="ic" style="background:var(--greenbg)">📅</div><h3>Chọn số ngày &amp; cách nhận</h3><p>Giao tận nhà hoặc tự nhận tại điểm gần bạn.</p></div>
+<div class="box"><div class="ic" style="background:var(--soft)">🔐</div><h3>Đặt cọc &amp; xác nhận</h3><p>Đọc điều khoản, tích đồng ý rồi mới hoàn tất đơn.</p></div>
+<div class="box"><div class="ic" style="background:var(--yelbg)">♻️</div><h3>Dùng &amp; trả lại</h3><p>Trả đúng hạn, kiểm tra xong là hoàn cọc.</p></div>
+</div></div></section>
+
+<section id="san-pham" class="soft"><div class="wrap">
+<h2>Chọn món bạn cần</h2><p class="lead">Mọi sản phẩm đều đạt chuẩn kiểm định của MượnHub. Giá thuê đã gồm phí vệ sinh và kiểm tra.</p>
+<div class="tools"><input id="q" type="search" placeholder="Tìm: máy chiếu, lều, nồi chiên…" aria-label="Tìm sản phẩm"><select id="cond" aria-label="Lọc độ mới"><option value="">Mọi độ mới</option><option value="new">Như mới</option><option value="good">Tốt</option></select><select id="sort" aria-label="Sắp xếp"><option value="p">Giá thuê thấp → cao</option><option value="pd">Giá thuê cao → thấp</option><option value="r">Giá gốc thấp → cao</option><option value="c">Độ mới cao nhất</option></select></div>
+<div class="chips" id="chips" role="group" aria-label="Danh mục"></div>
+<div class="legend"><span><span class="cond new" style="position:static;display:inline-flex">Như mới</span> trên 95% so với lúc mua, gần như chưa dùng</span><span><span class="cond good" style="position:static;display:inline-flex">Tốt</span> 80–95%, có vết sử dụng nhẹ, hoạt động hoàn hảo</span></div>
+<div class="pg" id="pg"></div>
+</div></section>
+
+<section id="chinh-sach"><div class="wrap">
+<h2>Chính sách đặt cọc</h2><p class="lead">Tiền cọc là khoản giữ tạm, không phải phí. Bạn nhận lại toàn bộ nếu đồ được trả đúng hạn và không hư hỏng.</p>
+<div class="grid3" style="margin-bottom:24px">
+<div class="box"><div class="ic" style="background:var(--yelbg)">💰</div><h3>Mức cọc</h3><p>30% giá gốc sản phẩm. Tối thiểu 100.000đ, tối đa 2.000.000đ.</p></div>
+<div class="box"><div class="ic" style="background:var(--greenbg)">⏱️</div><h3>Hoàn cọc</h3><p>Tiền cọc được hoàn trong 48 giờ sau khi MượnHub nhận lại và kiểm tra đồ, về đúng phương thức bạn đã thanh toán.</p></div>
+<div class="box"><div class="ic" style="background:var(--soft)">🎁</div><h3>Ưu đãi thuê dài</h3><p>Thuê từ 3 ngày giảm 10%, từ 7 ngày giảm 20% tiền thuê. Tối đa 14 ngày mỗi lần.</p></div></div>
+<div class="tw"><table><thead><tr><th>Tình trạng khi trả</th><th>Khoản trừ vào cọc</th></tr></thead><tbody>
+<tr><td>Hao mòn tự nhiên, vết xước nhỏ không ảnh hưởng chức năng</td><td>Không trừ</td></tr>
+<tr><td>Bẩn nhiều, có mùi, cần vệ sinh chuyên sâu</td><td>Phí vệ sinh thêm 50.000đ – 150.000đ</td></tr>
+<tr><td>Trả trễ</td><td>150% giá thuê ngày cho mỗi ngày trễ</td></tr>
+<tr><td>Hỏng nhẹ, thiếu phụ kiện</td><td>Chi phí sửa chữa hoặc thay phụ kiện theo giá niêm yết, tối đa bằng tiền cọc</td></tr>
+<tr><td>Hỏng nặng không sửa được, mất đồ</td><td>Giữ toàn bộ cọc. Phần chênh lệch đến giá trị còn lại của món đồ (giá gốc trừ khấu hao theo độ mới) bạn thanh toán thêm</td></tr></tbody></table></div>
+</div></section>
+
+<section id="chat-luong" class="soft"><div class="wrap">
+<h2>Cam kết chất lượng</h2><p class="lead">Phí vệ sinh và kiểm tra đã nằm trong giá thuê. Bạn không phải trả thêm khoản nào cho việc này.</p>
+<div class="qa">
+<div class="box"><h3>Sau mỗi lượt thuê chúng tôi làm gì?</h3><ul><li>Tháo rời, vệ sinh và khử khuẩn từng bộ phận</li><li>Kiểm tra chức năng, an toàn điện và phụ kiện</li><li>Bảo trì, thay thế linh kiện hao mòn</li><li>Chụp ảnh đối chiếu trước khi giao và khi nhận lại</li></ul></div>
+<div class="box"><h3>Nếu đồ có vấn đề khi bạn nhận?</h3><ul><li>Báo trong 24 giờ đầu, chúng tôi đổi món tương đương hoặc hoàn 100% tiền thuê của ngày bị ảnh hưởng</li><li>Món không đạt chuẩn sẽ không được đưa lên website</li><li>Có hướng dẫn sử dụng và hỗ trợ qua Zalo trong giờ làm việc</li></ul></div></div>
+</div></section>
+
+<section id="hoi-dap"><div class="wrap" style="max-width:800px">
+<h2>Câu hỏi thường gặp</h2><p class="lead"></p>
+<details><summary>Tôi có cần chứng minh danh tính không?</summary><p>Có. Bạn cần xuất trình CCCD khi nhận đồ để đối chiếu với thông tin đặt thuê.</p></details>
+<details><summary>Có thể gia hạn không?</summary><p>Được, nếu chưa có người đặt sau bạn. Báo trước hạn trả ít nhất 12 giờ.</p></details>
+<details><summary>Điểm nhận đồ ở đâu?</summary><p>Giai đoạn đầu tại các điểm trong khu dân cư ở Hà Nội: Cầu Giấy, Đống Đa, Thanh Xuân, Hà Đông, Tây Hồ.</p></details>
+<details><summary>Giao hàng tính phí thế nào?</summary><p>Giao và thu hồi nội thành Hà Nội 30.000đ mỗi chiều. Tự nhận tại điểm thì miễn phí.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap"><b>MượnHub</b> – Thư viện đồ dùng chung đầu tiên tại Việt Nam.<br>Dự án nhóm cho môn Marketing: mô hình lấy cảm hứng từ Library of Things (Vương quốc Anh).<br>Dữ liệu sản phẩm và giá trong trang này là minh hoạ.</div></footer>
+
+<dialog id="dlg" aria-labelledby="mt"><div id="dc"></div></dialog>
+
+<script>
+const P=[
+{id:1,n:"Máy hút bụi cầm tay Dyson V8",c:"Gia dụng",e:"🧹",d:60000,r:6500000,k:"new",s:3,bg:"#FFE3E5"},
+{id:2,n:"Nồi chiên không dầu 6L",c:"Gia dụng",e:"🍟",d:40000,r:2200000,k:"good",s:4,bg:"#FFF3CC"},
+{id:3,n:"Máy chiếu mini Full HD",c:"Giải trí",e:"📽️",d:120000,r:4500000,k:"new",s:2,bg:"#DDEEFB"},
+{id:4,n:"Lều cắm trại 4 người",c:"Cắm trại",e:"⛺",d:80000,r:2800000,k:"good",s:3,bg:"#E4F6EC"},
+{id:5,n:"Máy khoan pin Bosch",c:"Dụng cụ",e:"🔧",d:50000,r:1900000,k:"good",s:5,bg:"#FFF3CC"},
+{id:6,n:"Loa karaoke di động",c:"Giải trí",e:"🎤",d:90000,r:3200000,k:"new",s:2,bg:"#FFE3E5"},
+{id:7,n:"Máy rửa xe áp lực cao",c:"Dụng cụ",e:"🚿",d:70000,r:2400000,k:"good",s:2,bg:"#DDEEFB"},
+{id:8,n:"Bếp nướng BBQ điện",c:"Gia dụng",e:"🍖",d:55000,r:1500000,k:"new",s:3,bg:"#E4F6EC"},
+{id:9,n:"Bộ bàn ghế gấp dã ngoại",c:"Cắm trại",e:"🪑",d:45000,r:1200000,k:"good",s:4,bg:"#FFF3CC"},
+{id:10,n:"Máy xay sinh tố công suất cao",c:"Gia dụng",e:"🥤",d:35000,r:1800000,k:"new",s:3,bg:"#FFE3E5"}];
+const G=(i,a,b)=>`<linearGradient id="${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const V=(d,b)=>`<svg viewBox="0 0 120 100" preserveAspectRatio="xMidYMid meet"><defs>${d}</defs><ellipse cx="60" cy="91" rx="40" ry="4.5" fill="#000" opacity=".16"/>${b}</svg>`;
+const A={
+1:V(G('a1','#f2c63a','#d19a00')+G('a2','#e9edf1','#9aa4ad')+G('a3','#3a3f47','#15181c'),`<rect x="47" y="36" width="7" height="46" rx="3" fill="url(#a2)"/><path d="M26 84q0-7 10-7h30q10 0 10 7v3H26z" fill="url(#a3)"/><rect x="36" y="84" width="40" height="2" fill="#e63946" opacity=".9"/><rect x="41" y="17" width="19" height="22" rx="5" fill="#cfe8f6" stroke="#8fb6cc" opacity=".9"/><rect x="44" y="22" width="13" height="4" rx="2" fill="#fff" opacity=".7"/><rect x="38" y="5" width="26" height="16" rx="7" fill="url(#a1)"/><path d="M64 9h8q9 0 9 10v4" fill="none" stroke="#2a2f36" stroke-width="6" stroke-linecap="round"/><circle cx="46" cy="13" r="2.5" fill="#fff" opacity=".7"/>`),
+2:V(G('b1','#4a4f58','#1b1e23')+G('b2','#e8ebef','#9ca3ab'),`<rect x="28" y="14" width="64" height="72" rx="18" fill="url(#b1)"/><rect x="40" y="22" width="40" height="12" rx="4" fill="#0c0e11"/><circle cx="50" cy="28" r="2" fill="#ff5a5f"/><rect x="58" y="26" width="16" height="4" rx="2" fill="#ffb74d"/><circle cx="44" cy="43" r="3.5" fill="url(#b2)"/><circle cx="76" cy="43" r="3.5" fill="url(#b2)"/><rect x="36" y="52" width="48" height="28" rx="8" fill="#2a2e35"/><rect x="44" y="58" width="32" height="7" rx="3.5" fill="url(#b2)"/><path d="M34 24q4-8 14-8" stroke="#fff" stroke-width="2" fill="none" opacity=".35" stroke-linecap="round"/>`),
+3:V(G('c1','#ffffff','#d5dae0')+G('c2','#1d2a3a','#050810'),`<polygon points="44,58 118,26 118,84" fill="#fff3b0" opacity=".55"/><rect x="14" y="38" width="62" height="40" rx="10" fill="url(#c1)" stroke="#c3c9d0"/><circle cx="36" cy="58" r="14" fill="#2a2f36"/><circle cx="36" cy="58" r="10" fill="url(#c2)"/><circle cx="32" cy="54" r="3" fill="#6db3ff" opacity=".8"/><path d="M56 48h14M56 54h14M56 60h14" stroke="#b4bbc3" stroke-width="2" stroke-linecap="round"/><circle cx="68" cy="70" r="2.5" fill="#2b8fd6"/><rect x="22" y="78" width="8" height="3" rx="1.5" fill="#8b929a"/><rect x="60" y="78" width="8" height="3" rx="1.5" fill="#8b929a"/>`),
+4:V(G('d1','#ff9a3c','#d9601a')+G('d2','#8f3d0e','#5a2406'),`<ellipse cx="60" cy="86" rx="50" ry="6" fill="#79b86b"/><path d="M12 86Q22 34 60 22Q98 34 108 86z" fill="url(#d1)"/><path d="M60 22Q70 52 108 86H78Q74 52 60 22z" fill="#000" opacity=".12"/><path d="M46 86Q48 56 60 46Q72 56 74 86z" fill="url(#d2)"/><path d="M60 46v40" stroke="#3d1a05" stroke-width="1.5"/><path d="M60 22Q40 40 14 80M60 22q22 20 44 58" stroke="#fff" stroke-width="1.5" fill="none" opacity=".6"/><path d="M16 86l-8 6M104 86l8 6" stroke="#555" stroke-width="1.5"/>`),
+5:V(G('e1','#2a9be8','#0b5fa5')+G('e2','#d9dde2','#7d858e')+G('e3','#3b4048','#14171b'),`<path d="M44 44h14l-2 30q0 4-4 4h-6q-4 0-4-4z" fill="url(#e3)"/><rect x="30" y="26" width="54" height="24" rx="10" fill="url(#e1)"/><rect x="28" y="30" width="8" height="16" rx="3" fill="#14171b"/><rect x="84" y="33" width="12" height="10" rx="2" fill="url(#e2)"/><rect x="96" y="36" width="18" height="4" rx="2" fill="#a5acb5"/><path d="M45 38h9" stroke="#ffb300" stroke-width="3" stroke-linecap="round"/><rect x="36" y="74" width="30" height="11" rx="3" fill="url(#e3)"/><rect x="40" y="78" width="10" height="3" fill="#2a9be8"/><path d="M38 31q10-5 28-3" stroke="#fff" stroke-width="2" fill="none" opacity=".4" stroke-linecap="round"/>`),
+6:V(G('f1','#4b4f57','#16181c')+G('f2','#d4d8dd','#8a9098'),`<rect x="26" y="8" width="50" height="80" rx="9" fill="url(#f1)"/><circle cx="51" cy="26" r="8" fill="#0b0d10" stroke="url(#f2)" stroke-width="2"/><circle cx="51" cy="60" r="20" fill="#0b0d10" stroke="url(#f2)" stroke-width="2.5"/><circle cx="51" cy="60" r="11" fill="#23272d"/><circle cx="51" cy="60" r="4" fill="#3a3f47"/><rect x="32" y="12" width="38" height="2.5" rx="1" fill="#ff5a5f"/><rect x="84" y="34" width="11" height="34" rx="5" fill="url(#f1)" transform="rotate(14 90 50)"/><circle cx="84" cy="30" r="8" fill="url(#f2)" transform="rotate(14 90 50)"/><path d="M78 26l12 8M77 31l13 5" stroke="#555" stroke-width="1" transform="rotate(14 90 50)"/>`),
+7:V(G('g1','#ffd23f','#e0a800')+G('g2','#444a52','#1a1d21'),`<rect x="18" y="30" width="48" height="46" rx="10" fill="url(#g1)"/><rect x="18" y="62" width="48" height="14" rx="6" fill="url(#g2)"/><path d="M26 30v-8q0-4 4-4h20q4 0 4 4v8" fill="none" stroke="#2a2e35" stroke-width="5"/><circle cx="34" cy="46" r="6" fill="#2a2e35"/><rect x="46" y="42" width="14" height="8" rx="2" fill="#2a2e35"/><circle cx="28" cy="80" r="8" fill="#15181b"/><circle cx="28" cy="80" r="3" fill="#9aa0a8"/><circle cx="58" cy="80" r="8" fill="#15181b"/><circle cx="58" cy="80" r="3" fill="#9aa0a8"/><path d="M66 54Q84 54 84 72Q84 84 98 80" stroke="#2b8fd6" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M82 46h18v8H88z" fill="url(#g2)"/><rect x="98" y="48" width="16" height="3" rx="1.5" fill="#b4bbc3"/>`),
+8:V(G('h1','#d8482f','#8d1f10')+G('h2','#6f757d','#2d3238'),`<path d="M24 50Q60 96 96 50z" fill="url(#h1)"/><ellipse cx="60" cy="50" rx="36" ry="11" fill="#23272c"/><ellipse cx="60" cy="49" rx="32" ry="8.5" fill="url(#h2)"/><path d="M32 49h56M38 44h44M38 54h44M46 41v16M60 40v18M74 41v16" stroke="#1b1e22" stroke-width="1.3"/><ellipse cx="50" cy="47" rx="9" ry="3" fill="#a8442a"/><ellipse cx="68" cy="50" rx="9" ry="3" fill="#b9552f"/><path d="M44 72l-6 16M76 72l6 16" stroke="#2d3238" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="72" r="3" fill="#ffd23f"/>`),
+9:V(G('i1','#c98b4b','#8f5a28')+G('i2','#3d8bd6','#1f5ea0'),`<rect x="10" y="40" width="60" height="7" rx="2" fill="url(#i1)"/><path d="M16 47l22 40M64 47L42 87M24 66h36" stroke="#6e747c" stroke-width="3" stroke-linecap="round"/><path d="M78 46h28l-3 14H80z" fill="url(#i2)"/><path d="M80 46l-3-24q0-4 4-4h20q4 0 4 4l-3 24z" fill="url(#i2)" opacity=".9"/><path d="M82 60l-7 27M102 60l8 27M84 60l24 27M100 60L76 87" stroke="#6e747c" stroke-width="2.5" stroke-linecap="round"/><rect x="28" y="31" width="6" height="9" rx="2" fill="#fff" stroke="#c3c9d0"/>`),
+10:V(G('j1','#555b64','#1a1d21')+G('j2','#ff9d5c','#e8456b'),`<path d="M42 22h36l-4 48H46z" fill="#e6f3fa" opacity=".75" stroke="#a9c9db" stroke-width="1.5"/><path d="M44 44h32l-2.5 26H46.5z" fill="url(#j2)" opacity=".92"/><path d="M48 26l2 36" stroke="#fff" stroke-width="2.5" opacity=".6" stroke-linecap="round"/><rect x="40" y="14" width="40" height="9" rx="4" fill="url(#j1)"/><rect x="54" y="9" width="12" height="6" rx="3" fill="#2a2f36"/><path d="M78 28h8q6 0 6 6v16q0 6-6 6h-6" fill="none" stroke="#2a2f36" stroke-width="4" stroke-linecap="round"/><rect x="36" y="69" width="48" height="20" rx="7" fill="url(#j1)"/><circle cx="60" cy="79" r="5" fill="#9aa0a8"/><circle cx="60" cy="79" r="2" fill="#e63946"/>`)};
+const KL={new:"Như mới",good:"Tốt"},KR={new:2,good:1};
+const PTS=["Cầu Giấy – Cổng chung cư Golden Palace","Đống Đa – Cafe Sách ngõ 82 Chùa Láng","Thanh Xuân – Tầng 1 Royal City","Hà Đông – Khu đô thị Văn Quán","Tây Hồ – Ngõ 12 Đặng Thai Mai"];
+const $=s=>document.querySelector(s),f=n=>n.toLocaleString("vi-VN")+"đ";
+const dep=p=>Math.min(2e6,Math.max(1e5,Math.round(p.r*.3)));
+const disc=n=>n>=7?.2:n>=3?.1:0;
+let cat="Tất cả",cur=null,days=2,mode="pick";
+const cats=["Tất cả",...new Set(P.map(p=>p.c))];
+$("#chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");
+$("#chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));list()};
+["q","cond","sort"].forEach(i=>$("#"+i).addEventListener("input",list));
+function list(){
+ const q=$("#q").value.toLowerCase().trim(),k=$("#cond").value,s=$("#sort").value;
+ let a=P.filter(p=>(cat==="Tất cả"||p.c===cat)&&(!k||p.k===k)&&(p.n+p.c).toLowerCase().includes(q));
+ a.sort((x,y)=>s==="p"?x.d-y.d:s==="pd"?y.d-x.d:s==="r"?x.r-y.r:KR[y.k]-KR[x.k]);
+ $("#pg").innerHTML=a.length?a.map(p=>`<article class="card"><div class="thumb" style="background:${p.bg}" aria-hidden="true">${A[p.id]}<span class="cond ${p.k}">${KL[p.k]}</span></div><div class="cb"><span class="cat">${p.c}</span><h3>${p.n}</h3><div class="price"><b>${f(p.d)}</b><span>/ ngày</span></div><div class="meta"><span>Giá gốc: <s>${f(p.r)}</s></span><span>Tiền cọc: ${f(dep(p))}</span></div><span class="save">Thuê 10 ngày vẫn rẻ hơn mua ${Math.round(100-p.d*10*.8/p.r*100)}%</span><button class="btn" data-id="${p.id}">Chọn thuê</button></div></article>`).join(""):`<div class="empty">Chưa có món phù hợp. Thử bỏ bớt bộ lọc nhé.</div>`;
+}
+$("#pg").onclick=e=>{const b=e.target.closest("[data-id]");if(!b)return;cur=P.find(p=>p.id==b.dataset.id);days=2;mode="pick";form();$("#dlg").showModal()};
+function ymd(d){return d.toISOString().slice(0,10)}
+function calc(){const base=cur.d*days,off=Math.round(base*disc(days)),rent=base-off,ship=mode==="ship"?60000:0,dp=dep(cur);return{base,off,rent,ship,dp,tot:rent+ship+dp}}
+function head(t){return `<div class="mh"><h3 id="mt">${t}</h3><button class="x" aria-label="Đóng" onclick="$('#dlg').close()">✕</button></div>`}
+function form(){
+ const t=new Date();t.setDate(t.getDate()+1);
+ $("#dc").innerHTML=head("Đặt thuê")+`<div class="mb">
+ <div class="item"><div class="thumb" style="background:${cur.bg}" aria-hidden="true">${A[cur.id]}</div><div><b>${cur.n}</b><br><span class="cond ${cur.k}" style="position:static;display:inline-flex">${KL[cur.k]}</span><div class="note">Giá thuê ${f(cur.d)}/ngày · Giá gốc ${f(cur.r)}</div></div></div>
+ <div class="fld"><label class="t">Số ngày thuê (tối đa 14)</label><div class="stepper"><button onclick="setD(-1)" aria-label="Giảm">−</button><output id="dv">${days} ngày</output><button onclick="setD(1)" aria-label="Tăng">+</button></div> <span class="note" id="dn"></span></div>
+ <div class="fld"><label class="t">Cách nhận đồ</label><div class="opt"><label><input type="radio" name="m" value="pick" ${mode==="pick"?"checked":""}><b>Tự nhận tại điểm</b><small>Miễn phí</small></label><label><input type="radio" name="m" value="ship" ${mode==="ship"?"checked":""}><b>Giao tận nhà</b><small>60.000đ (30.000đ giao + 30.000đ thu hồi)</small></label></div></div>
+ <div class="two fld"><div><label class="t" for="dt">Ngày nhận</label><input type="date" id="dt" min="${ymd(t)}" value="${ymd(t)}"></div><div id="loc"></div></div>
+ <div class="two fld"><div><label class="t" for="nm">Họ và tên</label><input type="text" id="nm" autocomplete="name"></div><div><label class="t" for="ph">Số điện thoại</label><input type="tel" id="ph" autocomplete="tel"></div></div>
+ <div class="sum" id="sm"></div>
+ <div class="tc"><details><summary>Điều khoản đặt cọc</summary><ul><li>Tiền cọc bằng 30% giá gốc, được giữ tạm và hoàn trong 48 giờ sau khi kiểm tra.</li><li>Hao mòn tự nhiên không bị trừ cọc.</li><li>Hỏng hoặc thiếu phụ kiện: trừ chi phí sửa chữa hoặc thay thế theo giá niêm yết.</li><li>Hỏng nặng hoặc mất đồ: giữ toàn bộ cọc, và bạn bù phần chênh lệch đến giá trị còn lại của món đồ.</li><li>Trả trễ: 150% giá thuê ngày cho mỗi ngày trễ, trừ vào cọc.</li><li>Bạn xem ảnh tình trạng lúc nhận và ký xác nhận. Ảnh này là căn cứ đánh giá hư hỏng khi trả.</li></ul></details>
+ <details><summary>Giá thuê đã gồm những gì?</summary><ul><li>Vệ sinh, khử khuẩn sau mỗi lượt thuê</li><li>Kiểm tra chức năng và an toàn trước khi giao</li><li>Bảo trì định kỳ và hỗ trợ sử dụng qua Zalo</li></ul></details>
+ <details><summary>Cam kết chất lượng của MượnHub</summary><ul><li>Chỉ cho thuê món đạt độ mới “Như mới” hoặc “Tốt”</li><li>Nhận đồ lỗi: báo trong 24 giờ để đổi món tương đương hoặc hoàn tiền thuê ngày bị ảnh hưởng</li></ul></details></div>
+ <label class="agree"><input type="checkbox" id="ag"><span>Tôi đã đọc và đồng ý với điều khoản đặt cọc, chính sách hư hỏng và cam kết chất lượng.</span></label>
+ <button class="btn" id="go" disabled>Xác nhận đặt thuê</button></div>`;
+ loc();upd();
+ document.querySelectorAll("[name=m]").forEach(r=>r.onchange=()=>{mode=r.value;loc();upd()});
+ $("#dt").oninput=upd;$("#ag").onchange=upd;$("#nm").oninput=upd;$("#ph").oninput=upd;$("#go").onclick=done;
+}
+function loc(){$("#loc").innerHTML=mode==="pick"?`<label class="t" for="pt">Điểm nhận</label><select id="pt">${PTS.map(x=>`<option>${x}</option>`).join("")}</select>`:`<label class="t" for="ad">Địa chỉ giao (nội thành Hà Nội)</label><input type="text" id="ad" autocomplete="street-address">`;const a=$("#ad");if(a)a.oninput=upd}
+function setD(n){days=Math.min(14,Math.max(1,days+n));$("#dv").textContent=days+" ngày";upd()}
+function ret(){const d=new Date($("#dt").value||Date.now());d.setDate(d.getDate()+days);return d.toLocaleDateString("vi-VN")}
+function upd(){
+ const c=calc(),d=disc(days);
+ $("#dn").textContent=d?`Giảm ${d*100}% tiền thuê`:"Thuê từ 3 ngày được giảm 10%";
+ $("#sm").innerHTML=`<div class="row"><span>Tiền thuê (${days} ngày × ${f(cur.d)})<em>Đã gồm phí vệ sinh &amp; kiểm tra</em></span><span>${f(c.base)}</span></div>${c.off?`<div class="row"><span>Ưu đãi thuê dài</span><span>−${f(c.off)}</span></div>`:""}<div class="row"><span>Phí giao &amp; thu hồi</span><span>${c.ship?f(c.ship):"Miễn phí"}</span></div><div class="row"><span>Tiền cọc<em>Hoàn lại sau khi kiểm tra</em></span><span>${f(c.dp)}</span></div><div class="row tot"><span>Thanh toán hôm nay</span><span>${f(c.tot)}</span></div><div class="note">Hạn trả: ${ret()}. Bạn nhận lại ${f(c.dp)} nếu đồ không hư hỏng.</div>`;
+ const okAddr=mode==="pick"||($("#ad")&&$("#ad").value.trim().length>5);
+ $("#go").disabled=!($("#ag").checked&&$("#nm").value.trim()&&/^\d{9,11}$/.test($("#ph").value.replace(/\s/g,""))&&okAddr);
+}
+function done(){
+ const c=calc(),code="MH"+Math.floor(10000+Math.random()*89999);
+ $("#dc").innerHTML=head("Đặt thuê thành công")+`<div class="ok"><div class="big">🎉</div><h3>Cảm ơn ${$("#nm").value.trim()}!</h3><p>Mã đơn của bạn <span class="code">${code}</span></p><p>${cur.n} · ${days} ngày · ${mode==="pick"?"Nhận tại: "+$("#pt").value:"Giao tới: "+$("#ad").value}<br>Hạn trả: <b>${ret()}</b></p><p>Đã thanh toán ${f(c.tot)}, trong đó cọc ${f(c.dp)} sẽ được hoàn sau khi trả đồ. Chúng tôi sẽ nhắn Zalo để xác nhận lịch nhận.</p><button class="btn" onclick="$('#dlg').close()">Tiếp tục xem đồ</button></div>`;
+}
+$("#dlg").addEventListener("click",e=>{if(e.target===$("#dlg"))$("#dlg").close()});
+list();
+</script>
+</body>
+</html>
